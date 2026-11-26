@@ -2,35 +2,35 @@
 name: Build Ykaro Menu
 
 on:
-  push:
-    branches: [ "main" ]
   workflow_dispatch:
+  push:
+    branches: [main]
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Baixar projeto
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Configurar Java 21
+      - name: Java 21
         uses: actions/setup-java@v4
         with:
+          distribution: temurin
           java-version: '21'
-          distribution: 'temurin'
 
-      - name: Configurar Gradle
+      - name: Install Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.2'
+          gradle-version: '8.14.3'
 
-      - name: Compilar mod
-        run: gradle build
+      - name: Build
+        run: gradle build --no-daemon
 
-      - name: Enviar arquivo JAR
+      - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
-          name: YkaroMenu-1.21.11
+          name: YkaroMenu
           path: build/libs/*.jar
           
